@@ -1,0 +1,40 @@
+# MIN tier deployment shape.
+#
+# The egress allow-list (matrix #16) is enforced via iptables outside
+# this file. The compose network is just a bridge; production must
+# layer a per-container egress policy (e.g., host iptables rules
+# scoped to the container's veth, or k8s NetworkPolicy with
+# egress: openrouter.ai:443 only).
+#
+# For local dev: `docker compose up --build` then
+# `curl localhost:8787/health`.
+
+services:
+  cheapllm:
+    build: .
+    image: cheapllm:h0a
+    container_name: cheapllm
+    restart: unless-stopped
+    ports:
+      - "${CHEAPLLM_PORT:-8787}:8787"
+    environment:
+      OPENROUTER_API_KEY: "${OPENROUTER_API_KEY:?required}"
+      CHEAPLLM_PORT: "8787"
+      CHEAPLLM_TIMEOUT_MS: "${CHEAPLLM_TIMEOUT_MS:-120000}"
+    # Drop everything we don't need; the proxy only needs network egress.
+    cap_drop: [ALL]
+    security_opt:
+      - "no-new-privileges:true"
+    read_only: true
+    tmpfs:
+      - /tmp:size=64M
+    # Resource limits per SPEC matrix #8 (RAM hot path ≤ 2 GB at MIN).
+    mem_limit: 1g
+    mem_reservation: 256m
+    cpus: 2.0
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O- http://127.0.0.1:8787/health | grep -q '\"ok\":true'"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s

@@ -1,0 +1,15 @@
+{
+  "name": "cheapllm",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bench": "bun bench/run.ts",
+    "serve": "bun src/server.ts",
+    "serve:dev": "bun --hot src/server.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5"
+  }
+}

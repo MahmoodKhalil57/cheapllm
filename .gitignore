@@ -1,0 +1,14 @@
+node_modules/
+bun.lockb
+results/*.jsonl
+.env
+.env.local
+.env*.local
+*.pem
+*.key
+__pycache__/
+*.pyc
+.DS_Store
+dist/
+.venv/
+venv/

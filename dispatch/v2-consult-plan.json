@@ -1,0 +1,20 @@
+{
+  "binary": "opencode",
+  "concurrency": 1,
+  "per_task_timeout_ms": 1500000,
+  "stall_timeout_seconds": 240,
+  "tasks": [
+    {
+      "id": "cheapllm-v2-consult",
+      "prompt_file": "/home/mk/apps/cheapllm/dispatch/v2-consult-prompt.md",
+      "expected_output_pattern": "v2-substrate-memo.md",
+      "expected_artifact_path": "/home/mk/apps/cheapllm/docs/v2-substrate-memo.md",
+      "cwd": "/home/mk/apps/cheapllm",
+      "model": "openai/gpt-5.4",
+      "account_label": "el-sha2y",
+      "tier": "smart",
+      "falsification_check": "/home/mk/apps/cheapllm/dispatch/v2-consult-falsify.sh",
+      "falsification_timeout_ms": 30000
+    }
+  ]
+}

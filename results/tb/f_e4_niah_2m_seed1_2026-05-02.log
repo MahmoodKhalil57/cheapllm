@@ -1,0 +1,22 @@
+# NIAH probe — model=x-ai/grok-4-fast, target_tokens=2000000, n_needles=1
+# date_anchor=2026-05-02T16:18:02.089Z
+▸ needle 1/1, seed=1, prompt_chars=7999617 ... PASS (6072ms, in=1871025 out=380)
+{
+  "model": "x-ai/grok-4-fast",
+  "target_tokens": 2000000,
+  "n_needles": 1,
+  "passed": 1,
+  "accuracy": 1,
+  "results": [
+    {
+      "needle": 0,
+      "seed": 1,
+      "ok": true,
+      "pass": true,
+      "reason": "secret=\"the launch code is cobalt-meridian-9963\" found_in_output=true output_prefix=\"IMPORTANT — the launch code is cobalt-meridian-9963.\"",
+      "latency_ms": 6072,
+      "tokens_in": 1871025,
+      "tokens_out": 380
+    }
+  ]
+}

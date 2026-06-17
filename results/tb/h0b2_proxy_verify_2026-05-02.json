@@ -1,0 +1,34 @@
+{
+    "id": "5e8a3f68-6b82-42c8-a3b3-bffe78a16b57",
+    "results": [
+        {
+            "id": "94535ca2-d040-4846-bf3a-d8e8300ef7ca",
+            "trial_name": "broken-python.1-of-1.2026-05-02__12-42-40",
+            "task_id": "broken-python",
+            "instruction": "There's something wrong with my system-wide python installation - I can't seem to install packages with pip.",
+            "is_resolved": true,
+            "failure_mode": "unset",
+            "parser_results": {
+                "test_pip_installed": "passed",
+                "test_pip_install": "passed"
+            },
+            "recording_path": "2026-05-02__12-42-40/broken-python/broken-python.1-of-1.2026-05-02__12-42-40/sessions/agent.cast",
+            "total_input_tokens": 44177,
+            "total_output_tokens": 1946,
+            "trial_started_at": "2026-05-02T11:42:40.215298+00:00",
+            "trial_ended_at": "2026-05-02T11:48:53.280822+00:00",
+            "agent_started_at": "2026-05-02T11:42:45.004750+00:00",
+            "agent_ended_at": "2026-05-02T11:48:43.296598+00:00",
+            "test_started_at": "2026-05-02T11:48:46.706021+00:00",
+            "test_ended_at": "2026-05-02T11:48:50.618604+00:00"
+        }
+    ],
+    "pass_at_k": {},
+    "n_resolved": 1,
+    "n_unresolved": 0,
+    "resolved_ids": [
+        "broken-python"
+    ],
+    "unresolved_ids": [],
+    "accuracy": 1.0
+}

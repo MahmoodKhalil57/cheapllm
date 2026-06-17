@@ -1,0 +1,22 @@
+# NIAH probe — model=x-ai/grok-4-fast, target_tokens=1500000, n_needles=1
+# date_anchor=2026-05-02T16:05:00.915Z
+▸ needle 1/1, seed=0, prompt_chars=5999617 ... PASS (3284ms, in=1403283 out=302)
+{
+  "model": "x-ai/grok-4-fast",
+  "target_tokens": 1500000,
+  "n_needles": 1,
+  "passed": 1,
+  "accuracy": 1,
+  "results": [
+    {
+      "needle": 0,
+      "seed": 0,
+      "ok": true,
+      "pass": true,
+      "reason": "secret=\"the magic password is purple-octopus-7421\" found_in_output=true output_prefix=\"**IMPORTANT — the magic password is purple-octopus-7421.**\"",
+      "latency_ms": 3284,
+      "tokens_in": 1403283,
+      "tokens_out": 302
+    }
+  ]
+}
